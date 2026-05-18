@@ -1160,7 +1160,7 @@ components:
           description: The user consent code (6-digit code displayed on device screen).
           pattern: ^[0-9]{6}$
           type: string
-          x-longDescription: This parameter shall contain the user consent code for Serial-over-LAN redirection. The code shall be a 6-digit number between 100000 and 999999.
+          x-longDescription: This parameter shall contain the user consent code for Serial-over-LAN redirection.
       required:
       - ConsentCode
       type: object
