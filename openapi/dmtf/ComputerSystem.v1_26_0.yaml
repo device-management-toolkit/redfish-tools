@@ -817,6 +817,7 @@ components:
         device.
       enum:
       - NotRequired
+      - Required
       - Requested
       - Granted
       - Denied
@@ -826,8 +827,9 @@ components:
         Denied: The local user rejected the KVM redirection request.
         Granted: The local user accepted the KVM redirection request.
         NotRequired: User consent is not required for KVM access.
-        Requested: A KVM consent prompt has been displayed and is awaiting the local
-          user response.
+        Required: User consent is required, but no consent prompt is currently active.
+        Requested: A KVM consent prompt has been requested or displayed and is awaiting
+          the local user response.
         Timeout: The consent prompt expired before the user responded.
       x-enumLongDescriptions:
         Denied: This value shall indicate that the local user has rejected the KVM
@@ -836,8 +838,12 @@ components:
           redirection request on the target device.
         NotRequired: This value shall indicate that user consent is not required,
           typically when the device is in ACM mode.
-        Requested: This value shall indicate that a KVM consent prompt has been sent
-          to the device and is awaiting the local user response.
+        Required: This value shall indicate that user consent is required before
+          remote access is permitted, but no active consent prompt is currently
+          in progress (for example, OptInState `NotStarted`).
+        Requested: This value shall indicate that a KVM consent prompt has been
+          initiated and is awaiting the local user response (for example, OptInState
+          `Requested` or `Displayed`).
         Timeout: This value shall indicate that the consent prompt was displayed but
           the user did not respond within the configured timeout period.
     ComputerSystem_v1_26_0_OemIntelGraphicalConsole:
